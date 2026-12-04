@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mon cahier CE2</title>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f9ff;--line:#d3ddf5;--ink:#1f2a5c;--card:#fff;--mut:#5d6794;--red:#e5484d;--ok:#1b8a5a;--okbg:#dcf5e8;--kobg:#fde4e4;--hl:#ffd84d;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#141a38;--line:#252f5e;--ink:#eaeeff;--card:#1d2550;--mut:#a3accf;--okbg:#14402e;--kobg:#4a2230;--ok:#5fe0a3}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#141a38;--line:#252f5e;--ink:#eaeeff;--card:#1d2550;--mut:#a3accf;--okbg:#14402e;--kobg:#4a2230;--ok:#5fe0a3}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Andika,"Trebuchet MS",system-ui,sans-serif;color:var(--ink);background-color:var(--bg);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:32px 32px;min-height:100vh;line-height:1.45}
+body::before{content:"";position:fixed;top:0;bottom:0;left:18px;width:2px;background:var(--red);opacity:.55;pointer-events:none}
+main{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:18px 16px 40px 36px}
+h1{font-size:1.7rem;margin:0 0 4px}
+h2{font-size:1.15rem;margin:22px 0 10px;display:inline-block;background:linear-gradient(transparent 55%,var(--hl) 55%)}
+p{margin:0}.mut{color:var(--mut);font-size:.9rem}
+.bar{height:12px;border-radius:6px;background:var(--card);border:2px solid var(--ink);margin:10px 0 2px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);transition:width .4s}
+.grid{display:grid;gap:10px}
+button{font:inherit;color:inherit;cursor:pointer}
+.card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:12px 14px;box-shadow:3px 3px 0 var(--ink)}
+.card:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.card .ic{font-size:1.8rem}.card b{display:block}
+.st{margin-left:auto;white-space:nowrap;letter-spacing:1px}
+.back{background:none;border:none;color:var(--mut);padding:6px 0;font-size:.95rem}
+.lock{opacity:.45;box-shadow:none;cursor:not-allowed}
+.q{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:18px;font-size:1.25rem;margin:14px 0;box-shadow:3px 3px 0 var(--ink)}
+.ch{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:13px 14px;margin-bottom:10px;font-size:1.1rem}
+.ch.ok{background:var(--okbg);border-color:var(--ok)}.ch.ko{background:var(--kobg);border-color:var(--red)}
+.go{background:var(--ink);color:var(--bg);border:none;border-radius:10px;padding:13px 20px;font-size:1.05rem;font-weight:700;width:100%;margin-top:6px}
+.dots{display:flex;gap:6px}.dots i{flex:1;height:8px;border-radius:4px;background:var(--line)}.dots i.d{background:var(--ink)}
+.ch{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;position:relative}.ch:active{cursor:grabbing}
+.drop{margin-top:14px;border:2px dashed var(--mut);border-radius:10px;padding:12px;text-align:center;color:var(--mut);font-size:1rem;min-height:3em}.drop.hot{background:var(--hl);color:#1f2a5c;border-color:var(--ink);border-style:solid}.drop.ok{background:var(--okbg);color:var(--ok);border:2px solid var(--ok);font-weight:700}.drop.ko{background:var(--kobg);color:var(--red);border:2px solid var(--red);font-weight:700}
+.fb{min-height:1.6em;font-weight:700;margin:4px 0}
+.big{font-size:3rem;text-align:center;margin:10px 0}
+.score{font-weight:700;margin:6px 0}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.inp{font:inherit;width:100%;padding:12px;border:2px solid var(--ink);border-radius:10px;background:var(--card);color:var(--ink);font-size:1.1rem;margin:8px 0}
+.avs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}.avs button{font-size:1.7rem;width:52px;height:52px;border:2px solid var(--ink);border-radius:12px;background:var(--card)}.avs button.sel{background:var(--hl)}
+.rk{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:8px 12px;margin-bottom:8px}.rk.me{background:var(--hl);color:#1f2a5c}.rk.me .mut{color:#1f2a5c}.rk .n{font-weight:700;min-width:1.6em}.rk .av{font-size:1.5rem}.rk .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rk .p{font-weight:700;white-space:nowrap}
+.who{font-weight:700}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes shk{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+@keyframes flt{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-14px) rotate(3deg)}}
+@keyframes drift{from{transform:translateY(105vh) rotate(0)}to{transform:translateY(-15vh) rotate(360deg)}}
+@keyframes bz{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+.card{animation:up .4s both}.ch.ok{animation:pop .4s}.ch.ko{animation:shk .35s}.big{animation:bz .6s cubic-bezier(.3,1.6,.5,1)}
+.mas{display:inline-block;animation:flt 2.4s ease-in-out infinite}
+.deco{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}.deco i{position:absolute;bottom:0;font-style:normal;opacity:.3;animation:drift linear infinite}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.mc{aspect-ratio:1;border:2px solid var(--ink);border-radius:12px;background:var(--ink);color:var(--bg);font-weight:700;font-size:.95rem;padding:2px}.mc.up{background:var(--card);color:var(--ink)}.mc.done{background:var(--okbg);color:var(--ok);border-color:var(--ok);animation:pop .4s}
+.sea{position:relative;height:300px;border:2px solid var(--ink);border-radius:14px;background:linear-gradient(var(--card),var(--line));overflow:hidden;margin:12px 0}
+.bb{position:absolute;width:84px;height:84px;border-radius:50%;border:2px solid var(--ink);background:radial-gradient(circle at 30% 30%,#fff,#9fd8ff 70%);color:#1f2a5c;font-weight:700;font-size:1.2rem;padding:0;animation:flt 3s ease-in-out infinite}.bb.x{background:var(--kobg);color:var(--red);animation:shk .35s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.deco{display:none}}
+.wds{display:flex;flex-wrap:wrap;gap:8px}.wd{font:inherit;padding:10px 14px;border:2px solid var(--ink);border-radius:10px;background:var(--card);color:var(--ink);font-size:1.05rem}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="deco" id="deco"></div><main id="app"></main>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+// === À REMPLIR : colle ici la configuration de ton projet Firebase ===
+const FIREBASE_CONFIG={apiKey:"COLLE_ICI",authDomain:"",projectId:"",appId:""};
+const R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const sh=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+const fmt=n=>typeof n==='number'?n.toLocaleString('fr-FR'):n;
+function numQ(ans,u,s){u=u||'';s=s||1;let d=[...new Set([ans+s,ans-s,ans+10,ans-10,ans+2*s])].filter(x=>x>=0&&x!==ans);d=sh(d).slice(0,2);return{c:sh([ans,...d]).map(x=>fmt(x)+u),a:fmt(ans)+u}}
+const NM=['unités','dizaines','centaines','milliers','dizaines de mille','centaines de mille'];
+const G={
+nombres:l=>{const lo=[10,100,1000][l-1],hi=[99,999,9999][l-1];
+ if(R(0,1)){const s=new Set();while(s.size<3)s.add(R(lo,hi));const a=[...s];return{q:'Quel est le plus grand nombre ?',c:a.map(fmt),a:fmt(Math.max(...a))}}
+ const n=R(lo,hi),ks=[[1],[1,2],[2,3]][l-1],k=ks[R(0,ks.length-1)],t=String(n),ans=t[t.length-1-k];
+ const d=sh([0,1,2,3,4,5,6,7,8,9].map(String).filter(x=>x!==ans)).slice(0,2);
+ return{q:`Dans ${fmt(n)}, quel est le chiffre des ${NM[k]} ?`,c:sh([ans,...d]),a:ans}},
+division:l=>{const a=[[2,3,4,5],[6,7,8,9],[3,4,6,7,8,9]][l-1],d=a[R(0,a.length-1)],b=R(2,10);
+ if(l==3&&R(0,1)){const r=R(1,d-1),n=d*b+r,ans=`${b} reste ${r}`,w=[`${b} reste ${r%(d-1)+1}`,`${b+1} reste ${r}`,`${b-1} reste ${r}`].filter(x=>x!==ans);return{q:`${n} ÷ ${d} : quel est le quotient et le reste ?`,c:sh([ans,...sh(w).slice(0,2)]),a:ans}}
+ if(l==2&&R(0,1))return{q:`${d*b} bonbons sont partagés entre ${d} enfants. Combien chacun en reçoit-il ?`,...numQ(b)};
+ return{q:`${d*b} ÷ ${d} = ?`,...numQ(b)}},
+calcul:l=>{const m=[50,500,5000][l-1];let a=R(2,m),b=R(2,m);
+ if(l>1&&R(0,1)){if(a<b)[a,b]=[b,a];return{q:`${fmt(a)} − ${fmt(b)} = ?`,...numQ(a-b)}}
+ return{q:`${fmt(a)} + ${fmt(b)} = ?`,...numQ(a+b)}},
+tables:l=>{const t=[[2,3,4,5],[6,7,3,4],[8,9,6,7]][l-1],a=t[R(0,3)],b=R(2,10);return{q:`${a} × ${b} = ?`,...numQ(a*b,'',a)}},
+mesures:l=>{const n=R(2,9),m=[15,30,45][R(0,2)],k=R(10,90);
+ const P=[[[`${n} m = ? cm`,n*100],[`${n} cm = ? mm`,n*10],[`${n} dm = ? cm`,n*10]],
+ [[`${n} kg = ? g`,n*1000],[`${n} km = ? m`,n*1000],[`${n} h = ? min`,n*60]],
+ [[`${n} h ${m} min = ? min`,n*60+m],[`${n} m ${k} cm = ? cm`,n*100+k],[`${n} kg ${k*10} g = ? g`,n*1000+k*10]]][l-1];
+ const e=P[R(0,2)];return{q:e[0],...numQ(e[1],'',10)}},
+problemes:l=>{const n=R(12,40),m=R(3,9),k=R(3,8);
+ if(l==1)return R(0,1)?{q:`Léa a ${n} billes. Elle en gagne ${m}. Combien en a-t-elle ?`,...numQ(n+m)}:{q:`Tom a ${n+m} images. Il en donne ${m}. Combien lui en reste-t-il ?`,...numQ(n)};
+ if(l==2)return R(0,1)?{q:`Un paquet contient ${m} gâteaux. Combien y a-t-il de gâteaux dans ${k} paquets ?`,...numQ(m*k,'',m)}:{q:`Une rangée compte ${m} chaises. Il y a ${k} rangées. Combien de chaises ?`,...numQ(m*k,'',m)};
+ return R(0,1)?{q:`${m*k} bonbons sont partagés entre ${m} enfants. Combien chacun en reçoit-il ?`,...numQ(k)}:{q:`Un cahier coûte ${m} € et un stylo ${k} €. Combien coûtent ${k} cahiers et 1 stylo ?`,...numQ(m*k+k)}}
+};
+function NB(lo,hi,ks){if(R(0,1)){const s=new Set();while(s.size<3)s.add(R(lo,hi));const a=[...s];return{q:'Quel est le plus grand nombre ?',c:a.map(fmt),a:fmt(Math.max(...a))}}
+ const n=R(lo,hi),k=ks[R(0,ks.length-1)],t=String(n),ans=t[t.length-1-k],d=sh([0,1,2,3,4,5,6,7,8,9].map(String).filter(x=>x!==ans)).slice(0,2);return{q:`Dans ${fmt(n)}, quel est le chiffre des ${NM[k]} ?`,c:sh([ans,...d]),a:ans}}
+const H={
+nombres:l=>l==4?NB(10000,99999,[3,4]):NB(100000,999999,[4,5]),
+calcul:l=>{const m=l==4?20000:90000;let a=R(100,m),b=R(100,m);if(R(0,1)){if(a<b)[a,b]=[b,a];return{q:`${fmt(a)} − ${fmt(b)} = ?`,...numQ(a-b,'',10)}}return{q:`${fmt(a)} + ${fmt(b)} = ?`,...numQ(a+b,'',10)}},
+tables:l=>{const a=l==4?R(11,30):R(12,60),b=l==4?R(2,5):R(3,9);return{q:`${a} × ${b} = ?`,...numQ(a*b,'',10)}},
+division:l=>{const d=R(3,9),b=l==4?R(10,20):R(12,60);if(l==5&&R(0,1)){const r=R(1,d-1),n=d*b+r,ans=`${b} reste ${r}`,w=[`${b} reste ${r%(d-1)+1}`,`${b+1} reste ${r}`,`${b-1} reste ${r}`];return{q:`${n} ÷ ${d} : quel est le quotient et le reste ?`,c:sh([ans,...sh(w).slice(0,2)]),a:ans}}return{q:`${d*b} ÷ ${d} = ?`,...numQ(b)}},
+mesures:l=>{const n=R(2,9)+(l-4)*R(2,6),m=R(1,9)*100,e=[[`${n} km ${m} m = ? m`,n*1000+m],[`${n} L = ? mL`,n*1000],[`${n} jours = ? h`,n*24],[`${n} min = ? s`,n*60],[`${n} t = ? kg`,n*1000]][R(0,4)];return{q:e[0],...numQ(e[1],'',10)}},
+problemes:l=>{if(l==4){const a=R(5,12),b=R(8,25),c=R(10,Math.floor(a*b/2));return{q:`Un cinéma a ${a} rangées de ${b} places. ${c} places sont occupées. Combien de places sont libres ?`,...numQ(a*b-c,'',10)}}const m=R(2,9),k=R(3,9),bi=m*k>50?100:50;return{q:`Léa achète ${k} cahiers à ${m} € et paie avec un billet de ${bi} €. Combien d’euros lui rend-on ?`,...numQ(bi-m*k)}}};
+['nombres','calcul','tables','division','mesures','problemes'].forEach(id=>{const o=G[id];G[id]=l=>l>3?H[id](l):o(l)});
+function clk(h,m){const a=(h%12+m/60)*Math.PI/6,b=m*Math.PI/30,X=(r,t)=>100+r*Math.sin(t),Y=(r,t)=>100-r*Math.cos(t);let k='';for(let i=0;i<12;i++){const t=i*Math.PI/6;k+=`<line x1="${X(84,t)}" y1="${Y(84,t)}" x2="${X(92,t)}" y2="${Y(92,t)}" stroke="currentColor" stroke-width="3"/><text x="${X(68,t)}" y="${Y(68,t)+5}" text-anchor="middle" font-size="15" fill="currentColor">${i||12}</text>`}return `<svg viewBox="0 0 200 200" width="190" style="display:block;margin:10px auto 0;color:var(--ink)"><circle cx="100" cy="100" r="96" fill="var(--card)" stroke="currentColor" stroke-width="4"/>${k}<line x1="100" y1="100" x2="${X(46,a)}" y2="${Y(46,a)}" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><line x1="100" y1="100" x2="${X(72,b)}" y2="${Y(72,b)}" stroke="#e5484d" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="100" r="5" fill="currentColor"/></svg>`}
+const hf=(h,m)=>`${h} h`+(m?` ${String(m).padStart(2,'0')}`:'');
+G.heure=l=>{let q,ans,w;
+ if(l==5){const h=R(1,11),m=R(0,4)*10,d=[15,20,25,30,35,40,45][R(0,6)],tt=h*60+m+d,nh=((Math.floor(tt/60)-1)%12)+1,nm=tt%60;ans=hf(nh,nm);q=`Il est ${hf(h,m)}. Quelle heure sera-t-il dans ${d} minutes ?`;w=[hf(nh,(nm+10)%60),hf(nh%12+1,nm),hf(h,(m+d)%60),hf(nh,(nm+5)%60)]}
+ else{const h=R(1,12),m=l==1?0:l==2?[0,30][R(0,1)]:l==3?[0,15,30,45][R(0,3)]:R(0,11)*5;ans=hf(h,m);q='Quelle heure est-il ?'+clk(h,m);w=[hf(h%12+1,m),hf(h,(m+15)%60),hf(h,(m+30)%60),hf((h+10)%12+1,m),hf(m/5||12,(h*5)%60)]}
+ w=[...new Set(w)].filter(x=>x!==ans);return{q,c:sh([ans,...sh(w).slice(0,2)]),a:ans}};
+const BK={
+geo:[["Combien de côtés a un triangle ?|3|4|5","Combien de côtés a un carré ?|4|3|6","Quelle figure a 4 angles droits et 4 côtés égaux ?|le carré|le triangle|le cercle","Quel instrument sert à tracer un cercle ?|le compas|l’équerre|la règle"],
+["Combien d’angles droits a un rectangle ?|4|2|0","Quel instrument vérifie un angle droit ?|l’équerre|la règle|le compas","Un solide à 6 faces carrées s’appelle…|un cube|une sphère|une pyramide","Le périmètre d’un carré de côté 3 cm est…|12 cm|9 cm|6 cm"],
+["Périmètre d’un rectangle de 5 cm sur 2 cm ?|14 cm|10 cm|7 cm","Combien un carré a-t-il d’axes de symétrie ?|4|2|1","Le milieu d’un segment de 10 cm est à…|5 cm|10 cm|2 cm","Combien de faces planes a une sphère ?|0|1|2"]],
+gram:[["Quel mot est un nom ? « Le chat dort. »|chat|dort|Le","Quel mot est un verbe ? « Les enfants jouent. »|jouent|enfants|Les","Une phrase commence par…|une majuscule|une virgule|un point","Quel signe termine une question ?|?|.|!"],
+["Dans « Le petit chat boit du lait », quel est l’adjectif ?|petit|chat|boit","Dans « Mon frère mange une pomme », quel est le sujet ?|Mon frère|une pomme|mange","Quel est le déterminant dans « une jolie fleur » ?|une|jolie|fleur","« Viens ici ! » est une phrase…|impérative|interrogative|déclarative"],
+["Dans « Léa lit un livre », « un livre » est…|le complément du verbe|le sujet|le verbe","Quelle phrase est négative ?|Je ne mange pas.|Je mange bien.|Tu manges ?","Quel mot est un pronom ? « Elle chante bien. »|Elle|chante|bien","Combien y a-t-il de verbes dans « Tom court et saute » ?|2|1|3"]],
+conj:[["Je (chanter) → Je ___|chante|chantes|chantent","Tu (manger) → Tu ___|manges|mange|mangent","Nous (jouer) → Nous ___|jouons|jouez|jouent","Ils (aller) → Ils ___|vont|vas|va"],
+["Être : Vous ___|êtes|êtez|sont","Avoir : Tu ___|as|a|ai","Faire : Nous ___|faisons|faites|font","Quel est l’infinitif de « il finit » ?|finir|finer|fini"],
+["Demain, je (jouer) → je ___|jouerai|jouais|joue","Hier, il (manger) → il ___ mangé|a|est|as","Autrefois, nous (habiter) → nous ___|habitions|habiterons|habitons","Il a (finir) → Il a ___|fini|finit|finis"]],
+ortho:[["Il ___ un chat. (a / à)|a|à|as","Je vais ___ l’école. (a / à)|à|a|as","Pierre ___ Marie jouent. (et / est)|et|est|ai","Le ciel ___ bleu. (et / est)|est|et|ait"],
+["Pluriel de « un cheval » ?|des chevaux|des chevals|des chevaus","Les fleurs ___ belles.|sont|son|sons","Je prends ___ sac. (son / sont)|son|sont|sons","Ils ___ un vélo. (on / ont)|ont|on|ons"],
+["Les élèves ___ dans la cour.|jouent|joue|joues","Une ___ fille.|grande|grand|grandes","Il ___ lave les mains. (se / ce)|se|ce|ceux","Léa range ___ jouets. (ses / ces)|ses|ces|sais"]],
+vocab:[["Contraire de « grand » ?|petit|gros|haut","Synonyme de « content » ?|heureux|triste|fâché","Contraire de « chaud » ?|froid|tiède|sec","Quel mot vient en premier dans le dictionnaire ?|arbre|banane|chat"],
+["Contraire de « monter » ?|descendre|sauter|grimper","Synonyme de « maison » ?|habitation|voiture|jardin","Quel mot est de la famille de « dent » ?|dentiste|dinde|danse","Quel mot est de la famille de « terre » ?|terrain|tarte|tard"],
+["Quel mot est de la famille de « lait » ?|laitier|lenteur|laid","Que veut dire « minuscule » ?|très petit|très grand|très fort","Contraire de « courageux » ?|peureux|brave|fort","Contraire de « possible » ?|impossible|dépossible|inpossible"]]
+};
+const T=[
+{id:'nombres',s:'m',n:'Les nombres',i:'🔢',d:'Lire, comparer, décomposer jusqu’à 9 999'},
+{id:'calcul',s:'m',n:'Additions et soustractions',i:'➕',d:'Calcul posé et calcul mental'},
+{id:'tables',s:'m',n:'Multiplication',i:'✖️',d:'Les tables de 2 à 9'},
+{id:'division',s:'m',n:'Division',i:'➗',d:'Partager, grouper, division avec reste'},
+{id:'problemes',s:'m',n:'Problèmes',i:'🧩',d:'Ajouter, multiplier, partager'},
+{id:'mesures',s:'m',n:'Mesures',i:'📏',d:'Longueurs, masses, durées'},
+{id:'geo',s:'m',n:'Géométrie',i:'📐',d:'Figures, solides, périmètre, symétrie'},
+{id:'gram',s:'f',n:'Grammaire',i:'📖',d:'Nature et fonction des mots, types de phrases'},
+{id:'conj',s:'f',n:'Conjugaison',i:'✍️',d:'Présent, futur, imparfait, passé composé'},
+{id:'ortho',s:'f',n:'Orthographe',i:'🔤',d:'Homophones, accords, pluriels'},
+{id:'vocab',s:'f',n:'Vocabulaire',i:'💬',d:'Synonymes, contraires, familles de mots'},
+{id:'memo',s:'j',n:'Memory des calculs',i:'🃏',d:'Retrouve chaque calcul et son résultat',g:1},
+{id:'bulles',s:'j',n:'Chasse aux bulles',i:'🫧',d:'Éclate la bulle avec la bonne réponse',g:1},
+{id:'heure',s:'m',n:'Lire l’heure',i:'🕐',d:'Horloge, heures, durées'},
+{id:'chrono',s:'j',n:'Défi chrono',i:'⏱️',d:'Un maximum de calculs en 45 secondes',g:1},
+{id:'ordre',s:'j',n:'Remets dans l’ordre',i:'🧱',d:'Reconstruis la phrase mot par mot',g:1},
+{id:'posees',s:'m',n:'Calculs posés (photo)',i:'📝',d:'Pose l’opération sur ta feuille, prends-la en photo',g:1}];
+const LV=['Niveau 1 · Découverte','Niveau 2 · Entraînement','Niveau 3 · Expert','Niveau 4 · Champion','Niveau 5 · Génie'];
+const LS=id=>Array.from({length:T.find(x=>x.id===id).nl||3},(_,i)=>i+1);
+['nombres','calcul','tables','division','problemes','mesures','memo','bulles','heure','chrono','ordre','posees'].forEach(id=>{T.find(x=>x.id===id).nl=5});
+let P={};try{P=JSON.parse(localStorage.getItem('ce2')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('ce2',JSON.stringify(P))}catch(e){}};
+const star=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+const stars=(t,l)=>P[t+l]||0;
+const $=h=>document.getElementById('app').innerHTML=h;
+let AC=null,mute=false;try{mute=localStorage.getItem('ce2m')==='1'}catch(e){}
+function tone(f,t,d,ty){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const o=AC.createOscillator(),g=AC.createGain(),s=AC.currentTime+t;o.type=ty||'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.25,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g);g.connect(AC.destination);o.start(s);o.stop(s+d+.05)}catch(e){}}
+function snd(k){if(mute)return;if(k==='ok'){tone(523,0,.15);tone(659,.12,.15);tone(784,.24,.3)}else if(k==='ko'){tone(220,0,.2,'sawtooth');tone(165,.18,.35,'sawtooth')}else{[523,659,784,1047].forEach((f,i)=>tone(f,i*.13,.25))}}
+function toggleSnd(){mute=!mute;try{localStorage.setItem('ce2m',mute?'1':'0')}catch(e){}document.querySelectorAll('.snb').forEach(b=>b.textContent=b.dataset.l?(mute?'🔇 Son coupé':'🔊 Son activé'):(mute?'🔇':'🔊'));snd('ok')}
+let Q=null;
+function home(){
+ const tot=T.reduce((a,t)=>a+LS(t.id).length*3,0),got=T.reduce((a,t)=>a+LS(t.id).reduce((b,l)=>b+stars(t.id,l),0),0);
+ const sec=(s,t)=>`<h2>${t}</h2><div class="grid">`+T.filter(x=>x.s===s).map(x=>`<button class="card" onclick="theme('${x.id}')"><span class="ic">${x.i}</span><span><b>${x.n}</b><span class="mut">${x.d}</span></span><span class="st">${star(Math.min(...LS(x.id).map(l=>stars(x.id,l))))}</span></button>`).join('')+'</div>';
+ $(`<h1>Mon cahier CE2 <span class="mas">🦁</span></h1><div class="row"><span class="who">${PF&&PF.mode==='user'?esc(PF.av)+' '+esc(PF.name):'👤 Invité'}</span><span><button class="back" onclick="profile()">✏️ Profil</button> <button class="back" onclick="board()">🏆 Classement</button></span></div><p class="mut">Le programme de l’année, thème par thème, en 3 niveaux.</p><div class="bar"><i style="width:${got/tot*100}%"></i></div><div class="row"><p class="mut">${got} étoiles sur ${tot}</p><button class="back snb" data-l="1" onclick="toggleSnd()">${mute?'🔇 Son coupé':'🔊 Son activé'}</button></div><p class="score">🏆 Score total : ${fmt(P.pts||0)} points</p><p class="mut">✅ ${P.ok||0} bonnes · ❌ ${P.ko||0} fausses${(P.ok||0)+(P.ko||0)?' · '+Math.round((P.ok||0)/((P.ok||0)+(P.ko||0))*100)+' % de réussite':''}</p><button class="back" id="rz" onclick="rz()">↺ Remettre les compteurs et le score à zéro</button>${sec('m','Mathématiques')}${sec('f','Français')}${sec('j','Jeux éducatifs')}`);
+}
+function theme(id){
+ const t=T.find(x=>x.id===id);
+ $(`<button class="back" onclick="home()">‹ Retour</button><h1>${t.i} ${t.n}</h1><p class="mut">${t.d}</p><div class="grid" style="margin-top:16px">`+LS(id).map(l=>{const ok=l==1||stars(id,l-1)>=1;return `<button class="card ${ok?'':'lock'}" ${ok?`onclick="start('${id}',${l})"`:'disabled'}><span class="ic">${ok?'✏️':'🔒'}</span><span><b>${LV[l-1]}</b><span class="mut">${ok?(T.find(x=>x.id===id).g?'1 partie':'5 questions'):'Gagne 1 étoile au niveau précédent'}</span></span><span class="st">${star(stars(id,l))}</span></button>`}).join('')+'</div>');
+}
+function start(id,l){
+ const gf={memo,bulles,chrono,ordre,posees}[id];if(gf)return gf(l);
+ let qs=[];
+ if(G[id])for(let i=0;i<5;i++)qs.push(G[id](l));
+ else{const b=BK[id],cv=e=>{const p=e.split('|');return{q:p[0],c:sh(p.slice(1)),a:p[1]}};
+  qs=sh(b[l-1]).map(cv);for(let j=l-2;j>=0&&qs.length<5;j--)qs=qs.concat(sh(b[j]).map(cv));qs=qs.slice(0,5)}
+ Q={id,l,qs,i:0,sc:0,pts:0,streak:0,done:false};ask();
+}
+function ask(){
+ const q=Q.qs[Q.i],t=T.find(x=>x.id===Q.id);
+ $(`<div class="row"><button class="back" onclick="theme('${Q.id}')">‹ Quitter</button><button class="back snb" onclick="toggleSnd()">${mute?'🔇':'🔊'}</button></div><div class="row"><p class="mut">${t.n} · ${LV[Q.l-1]}</p><p class="score" id="sc">⭐ ${Q.pts} points</p></div><p class="score" id="cnt">✅ ${Q.sc} · ❌ ${Q.i-Q.sc}</p><div class="dots">${Q.qs.map((_,k)=>`<i class="${k<Q.i?'d':''}"></i>`).join('')}</div><div class="q">${q.q}<div class="drop" id="dz">Glisse ta réponse ici (ou touche-la)</div></div>`+q.c.map((c,k)=>`<button class="ch" onpointerdown="dstart(event,${k})" onpointermove="dmove(event)" onpointerup="dend(event)" onpointercancel="dend(event,1)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();pick(${k})}">${c}</button>`).join('')+`<p class="fb" id="fb" aria-live="polite"></p><button class="go" id="nx" style="display:none" onclick="next()">${Q.i==Q.qs.length-1?'Voir mon résultat':'Question suivante'}</button>`);
+}
+let PF=null;try{PF=JSON.parse(localStorage.getItem('ce2p')||'null')}catch(e){}
+const AVS=['🦁','🦊','🐼','🐯','🦄','🐸','🐙','🦉','🐬'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let DBH=null,UID=null,unsub=null,SE=false,selAv=AVS[0];
+(async()=>{try{if(!window.firebase||FIREBASE_CONFIG.apiKey.indexOf('COLLE')===0)return;firebase.initializeApp(FIREBASE_CONFIG);const cr=await firebase.auth().signInAnonymously();UID=cr.user.uid;DBH=firebase.firestore();sync()}catch(e){}})();
+const tstars=()=>T.reduce((a,t)=>a+LS(t.id).reduce((b,l)=>b+stars(t.id,l),0),0);
+function sync(){if(!DBH||!PF||PF.mode!=='user')return;try{DBH.doc('scores/'+UID).set({name:PF.name,av:PF.av,pts:P.pts||0,ok:P.ok||0,ko:P.ko||0,st:tstars(),pr:Object.fromEntries(Object.entries(P).filter(([k])=>/^[a-z]+[1-5]$/.test(k))),t:Date.now()}).then(()=>{SE=false},()=>{SE=true})}catch(e){SE=true}}
+function profile(){
+ const p=PF&&PF.mode==='user'?PF:null;selAv=p?p.av:AVS[0];
+ $(`<button class="back" onclick="home()">‹ Retour</button><h1>Mon profil</h1><p class="mut">Choisis un pseudo (pas ton nom de famille) et un avatar.</p><input class="inp" id="pn" maxlength="14" placeholder="Ton pseudo" value="${p?esc(p.name):''}" autocomplete="off"><div class="avs">${AVS.map(a=>`<button class="${a===selAv?'sel':''}" onclick="pickAv('${a}')">${a}</button>`).join('')}</div><p class="mut">Ton pseudo et ton score peuvent être vus par les autres élèves de la classe dans le classement.</p><p class="fb" id="pe"></p><button class="go" onclick="saveProfile()">Enregistrer mon profil</button><button class="go" style="background:var(--card);color:var(--ink);border:2px solid var(--ink)" onclick="guest()">Continuer en invité</button><p class="mut" style="margin-top:8px">En invité, ton score reste sur cet appareil et tu n’apparais pas dans le classement.</p>`);
+}
+function pickAv(a){selAv=a;document.querySelectorAll('.avs button').forEach(b=>b.classList.toggle('sel',b.textContent===a))}
+function saveProfile(){const n=document.getElementById('pn').value.trim();if(n.length<2){document.getElementById('pe').textContent='Écris un pseudo d’au moins 2 lettres.';return}PF={mode:'user',name:n,av:selAv};try{localStorage.setItem('ce2p',JSON.stringify(PF))}catch(e){}sync();home()}
+function guest(){PF={mode:'guest'};try{localStorage.setItem('ce2p',JSON.stringify(PF))}catch(e){}home()}
+function leave(){if(unsub){unsub();unsub=null}home()}
+function board(){
+ if(unsub){unsub();unsub=null}
+ $(`<button class="back" onclick="leave()">‹ Retour</button><h1>🏆 Classement</h1><p class="mut" id="bm">Chargement…</p><div id="bl" style="margin-top:10px"></div>`);
+ const bm=document.getElementById('bm');
+ if(!DBH){bm.textContent='Classement indisponible : vérifie ta connexion internet, ou la configuration Firebase du site.';return}
+ const tm=setTimeout(()=>{const m=document.getElementById('bm');if(m&&!m.dataset.l)m.textContent='Connexion lente… les scores peuvent être incomplets.'},10000);
+ try{unsub=DBH.collection('scores').orderBy('pts','desc').limit(30).onSnapshot(s=>{clearTimeout(tm);const m=document.getElementById('bm'),l=document.getElementById('bl');if(!m)return;m.dataset.l='1';
+  m.textContent=SE?'Ton score ne peut pas être partagé avec ton accès actuel (lecture seule).':!(PF&&PF.mode==='user')?'Tu es en invité : crée un profil pour apparaître ici.':s.empty?'Personne n’a encore partagé de score. Sois le premier !':'';
+  l.innerHTML=s.docs.map((d,i)=>{const x=d.data()||{};const pr=x.pr||{},ok=+x.ok||0,ko=+x.ko||0,det=T.map(t=>`${t.i} ${t.n} : ${LS(t.id).reduce((a,l)=>a+(+pr[t.id+l]||0),0)}/${LS(t.id).length*3} ★`).join('<br>');return `<div onclick="const e=this.querySelector('.dt');e.hidden=!e.hidden" style="cursor:pointer"><div class="rk ${d.id===UID?'me':''}"><span class="n">${i+1}</span><span class="av">${esc(x.av||'🙂')}</span><span class="nm">${esc(x.name||'Élève')}</span><span class="mut">${(+x.st||0)}★</span><span class="p">${fmt(+x.pts||0)} pts</span></div><div class="dt mut" hidden style="margin:-4px 0 10px;padding:8px 12px;border:2px dashed var(--mut);border-radius:10px">✅ ${ok} bonnes · ❌ ${ko} fausses${ok+ko?' · '+Math.round(ok/(ok+ko)*100)+' % de réussite':''}<br>${det}</div></div>`}).join('')},()=>{clearTimeout(tm);const m=document.getElementById('bm');if(m)m.textContent='Impossible de charger le classement.'})}catch(e){}
+}
+function fw(s){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const c=document.createElement('canvas');c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50';
+ const dpr=Math.min(devicePixelRatio||1,2),W=innerWidth,H=innerHeight;c.width=W*dpr;c.height=H*dpr;document.body.appendChild(c);
+ const x=c.getContext('2d');x.scale(dpr,dpr);let ps=[],n=0,nb=0;const t0=performance.now(),cols=['#ffd84d','#e5484d','#5b8cff','#3ddc97','#ff7ad9','#ffffff'],bursts=2+s*2;
+ const boom=()=>{const cx=R(W*.15,W*.85),cy=R(H*.12,H*.5),col=cols[R(0,5)];if(!mute)tone(R(200,500),0,.12,'triangle');for(let i=0;i<46;i++){const a=Math.PI*2*i/46,v=1.5+Math.random()*3.2;ps.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:col})}};
+ function f(now){while(n<bursts&&now-t0>=nb){boom();n++;nb+=380}
+  x.clearRect(0,0,W,H);ps=ps.filter(p=>p.l>0);
+  for(const p of ps){p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.vx*=.985;p.l-=.013;x.globalAlpha=Math.max(p.l,0);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,2.4,0,7);x.fill()}
+  if(n<bursts||ps.length)requestAnimationFrame(f);else c.remove()}
+ requestAnimationFrame(f)}
+let M=null,B=null;
+function gend(id,l,err,pts){Q={id,l,qs:[0,0,0,0,0],sc:Math.max(0,5-err),pts:Math.max(0,pts),i:5,streak:0,done:true};end()}
+function memo(l){
+ const n=[4,6,8,10,12][l-1],pr=[],seen=new Set();let k=0;
+ while(pr.length<n&&k++<300){const f=l==1?G.calcul:l==2?G.tables:l==3?(R(0,1)?G.tables:G.division):[G.tables,G.division,G.calcul][R(0,2)],q=f(l);if(!q.q.endsWith(' = ?')||seen.has(q.a))continue;seen.add(q.a);pr.push([q.q.slice(0,-4),q.a])}
+ M={c:sh(pr.flatMap((p,i)=>[{t:p[0],m:i},{t:p[1],m:i}])),o:[],d:0,e:0,n:pr.length,l,lock:false};mrender()}
+function mrender(){$(`<button class="back" onclick="theme('memo')">‹ Quitter</button><p class="mut">Memory · ${LV[M.l-1]}</p><div class="row"><p class="score">🃏 ${M.d}/${M.n} paires</p><p class="score">❌ ${M.e}</p></div><div class="mem">${M.c.map((c,i)=>`<button class="mc ${c.f?'up':''} ${c.k?'done':''}" onclick="mflip(${i})">${c.f||c.k?c.t:'?'}</button>`).join('')}</div>`)}
+function mflip(i){if(M.lock)return;const c=M.c[i];if(c.f||c.k)return;c.f=1;M.o.push(i);mrender();
+ if(M.o.length==2){const[a,b]=M.o.map(j=>M.c[j]);M.lock=true;
+  if(a.m===b.m){snd('ok');setTimeout(()=>{a.k=b.k=1;M.d++;M.o=[];M.lock=false;mrender();if(M.d==M.n)gend('memo',M.l,M.e,M.n*10-M.e*2)},500)}
+  else{snd('ko');M.e++;setTimeout(()=>{a.f=b.f=0;M.o=[];M.lock=false;mrender()},900)}}}
+function bulles(l){B={l,i:0,err:0,pts:0,t:0};bnext()}
+function bnext(){const gs=[[G.calcul,G.tables],[G.tables,G.division],[G.tables,G.division],[G.tables,G.division,G.calcul],[G.tables,G.division,G.calcul]][B.l-1];B.q=gs[R(0,gs.length-1)](B.l);B.t=0;brender()}
+function brender(){const q=B.q;$(`<button class="back" onclick="theme('bulles')">‹ Quitter</button><p class="mut">Bulles · ${LV[B.l-1]}</p><div class="row"><p class="score">🫧 ${B.i}/5</p><p class="score">⭐ ${B.pts} points</p></div><div class="q">${q.q}</div><div class="sea">${q.c.map((c,k)=>`<button class="bb" id="b${k}" style="left:${k*32+6}%;top:${R(8,190)}px;animation-delay:-${R(0,25)/10}s" onclick="bpop(${k})">${c}</button>`).join('')}</div>`)}
+function bpop(k){const q=B.q,b=document.getElementById('b'+k);
+ if(q.c[k]===q.a){snd('ok');B.pts+=B.t?5:10;b.style.animation='none';b.style.transition='transform .25s,opacity .25s';b.style.transform='scale(1.6)';b.style.opacity=0;B.i++;setTimeout(()=>B.i>=5?gend('bulles',B.l,B.err,B.pts):bnext(),300)}
+ else{snd('ko');B.t=1;B.err++;b.classList.add('x');b.disabled=true}}
+let C=null,CT=null;
+function chrono(l){C={l,c:0,w:0,t:45,tg:[5,7,9,11,13][l-1]};crender();clearInterval(CT);CT=setInterval(()=>{C.t--;const e=document.getElementById('tm');if(e)e.textContent='⏱️ '+C.t+' s';if(C.t<=0){clearInterval(CT);const sc=Math.min(5,Math.round(C.c/C.tg*5));gend('chrono',l,5-sc,C.c*10-C.w*3)}},1000)}
+function crender(){C.q=[G.calcul,G.tables,G.division][R(0,2)](C.l);const q=C.q;$(`<button class="back" onclick="cquit()">‹ Quitter</button><p class="mut">Défi chrono · ${LV[C.l-1]} · objectif : ${C.tg}</p><div class="row"><p class="score" id="tm">⏱️ ${C.t} s</p><p class="score">✅ ${C.c} · ❌ ${C.w}</p></div><div class="q">${q.q}</div>`+q.c.map((c,k)=>`<button class="ch" onclick="cpick(${k})">${c}</button>`).join(''))}
+function cpick(k){if(C.t<=0)return;if(C.q.c[k]===C.q.a){C.c++;snd('ok')}else{C.w++;snd('ko')}crender()}
+function cquit(){clearInterval(CT);theme('chrono')}
+const SN=[['Le chat dort.','Papa lit un livre.','La lune brille.','Je mange une pomme.'],
+['Mon frère joue dans le jardin.','Les enfants vont à l’école.','Elle porte un joli chapeau rouge.','Nous mangeons des fraises ce soir.'],
+['Hier, nous avons visité le musée de la ville.','Le petit garçon range ses jouets dans le coffre.','Ma grand-mère prépare un gâteau au chocolat.','Les oiseaux construisent leur nid au printemps.'],
+['Quand il pleut, je prends mon parapluie et mes bottes.','Le facteur distribue le courrier tous les matins.','Après la classe, les élèves rangent leurs affaires dans leur cartable.','Pendant les vacances, nous irons voir les montagnes.'],
+['Si tu travailles bien, tu réussiras ton contrôle de mathématiques.','Le renard, rusé et affamé, observait les poules depuis la haie.','Hier soir, ma sœur a lu une histoire passionnante à mon petit frère.','Les élèves de la classe de CE2 ont préparé un spectacle pour leurs parents.']];
+let O=null;
+function ordre(l){O={l,s:sh(SN[l-1]),i:0,err:0,pts:0};onext()}
+function onext(){O.w=O.s[O.i].split(' ');O.p=0;O.c=sh(O.w.map(x=>({x,u:0})));orender()}
+function orender(){$(`<button class="back" onclick="theme('ordre')">‹ Quitter</button><p class="mut">Phrase ${Math.min(O.i+1,4)}/4 · ${LV[O.l-1]}</p><div class="row"><p class="score">🧱 ${O.i}/4</p><p class="score">⭐ ${O.pts} points</p></div><div class="q" style="min-height:96px">${O.w.slice(0,O.p).join(' ')||'<span class="mut">Touche les mots dans le bon ordre…</span>'}</div><div class="wds">${O.c.map((c,k)=>`<button class="wd" ${c.u?'disabled style="opacity:.25"':''} onclick="opick(${k})">${c.x}</button>`).join('')}</div>`)}
+function opick(k){const c=O.c[k];if(c.u)return;if(c.x===O.w[O.p]){c.u=1;O.p++;snd('ok');if(O.p==O.w.length){O.pts+=10;O.i++;orender();setTimeout(()=>O.i>=4?gend('ordre',O.l,O.err,O.pts):onext(),700)}else orender()}else{O.err++;snd('ko');document.querySelectorAll('.wd')[k].style.animation='shk .35s'}}
+const OCR=()=>!!window.Tesseract;
+let X=null;
+function opP(l){let a,b,t='+';const cy=(x,y)=>{const p=String(x).split('').reverse(),q=String(y).split('').reverse();return p.some((d,i)=>+d+(+q[i]||0)>9)};
+ if(l==1){do{a=R(100,499);b=R(100,499)}while(cy(a,b))}
+ else if(l==2){a=R(150,899);b=R(100,899)}
+ else if(l==3){t='−';a=R(500,9999);b=R(100,a-1)}
+ else if(l==4){t='×';a=R(100,999);b=R(2,9)}
+ else{t='×';a=R(12,60);b=R(11,30)}
+ return{a,b,t,ans:t=='+'?a+b:t=='−'?a-b:a*b}}
+function posees(l){X={l,i:0,w:0,pts:0};xnext()}
+function xnext(){X.o=opP(X.l);xrender()}
+function xrender(){const o=X.o;$(`<button class="back" onclick="theme('posees')">‹ Quitter</button><p class="mut">Calculs posés · ${LV[X.l-1]}</p><div class="row"><p class="score">📝 ${X.i}/3</p><p class="score">⭐ ${X.pts} points</p></div><div class="q" style="text-align:center;font-size:1.8rem">${o.a} ${o.t} ${o.b}</div><p>Pose l’opération sur ta feuille et fais le calcul. Écris le résultat sous la barre, puis prends ta feuille en photo.</p><p class="mut" style="margin:6px 0 12px">Photographie seulement ta feuille de calcul (pas de visage, pas de nom).</p><input type="file" id="xf" accept="image/*" capture="environment" hidden onchange="xphoto(this)"><input type="file" id="xg" accept="image/*" hidden onchange="xphoto(this)"><button class="go xa" style="display:flex;align-items:center;justify-content:center;gap:10px" onclick="document.getElementById('xf').click()"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Prendre ma feuille en photo</button><button class="back xa" style="width:100%" onclick="document.getElementById('xg').click()">🖼️ Choisir une photo déjà prise</button><button class="go xa" style="background:var(--card);color:var(--ink);border:2px solid var(--ink);margin-top:8px" onclick="xself()">✋ Je me corrige moi-même</button><div id="xr" aria-live="polite"></div>`)}
+async function shrink(f){const u=URL.createObjectURL(f);try{const im=await new Promise((s,j)=>{const i=new Image();i.onload=()=>s(i);i.onerror=j;i.src=u}),k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return await new Promise(s=>c.toBlob(s,'image/jpeg',.85))}finally{URL.revokeObjectURL(u)}}
+async function prep(f){const b=await shrink(f),u=URL.createObjectURL(b);try{const im=await new Promise((s,j)=>{const i=new Image();i.onload=()=>s(i);i.onerror=j;i.src=u}),c=document.createElement('canvas');c.width=im.width;c.height=im.height;const x=c.getContext('2d');x.drawImage(im,0,0);const d=x.getImageData(0,0,c.width,c.height),p=d.data;for(let i=0;i<p.length;i+=4){let g=.3*p[i]+.59*p[i+1]+.11*p[i+2];g=Math.max(0,Math.min(255,(g-128)*1.6+148));p[i]=p[i+1]=p[i+2]=g}x.putImageData(d,0,0);return c}finally{URL.revokeObjectURL(u)}}
+async function xphoto(inp){const f=inp.files&&inp.files[0];if(!f)return;const r=document.getElementById('xr'),o=X.o,pv=URL.createObjectURL(f);
+ document.querySelectorAll('.xa').forEach(e=>e.style.display='none');
+ r.innerHTML=`<img src="${pv}" alt="Ta feuille" style="width:100%;max-height:220px;object-fit:contain;border:2px solid var(--ink);border-radius:10px;margin-top:12px"><p class="fb" id="xs">📤 Photo reçue !</p>`;
+ const st=t=>{document.getElementById('xs').textContent=t};
+ if(!OCR()){st('📤 Photo reçue ! La lecture automatique n’est pas disponible dans cette version : corrige-toi avec le bon résultat.');xself(true);inp.value='';return}
+ try{st('🔍 Je lis ta feuille…');if(location.protocol==='file:')throw 'ouvre le site par son adresse web, pas depuis le fichier';const w=await Promise.race([Tesseract.createWorker('eng'),new Promise((_,j)=>setTimeout(()=>j('délai dépassé'),40000))]);await w.setParameters({tessedit_char_whitelist:'0123456789+-−×x=÷ ',tessedit_pageseg_mode:'6'});const{data}=await w.recognize(await prep(f));await w.terminate();
+  const an=String(o.ans),tx=data.text||'',tk=tx.match(/\d+/g)||[],ln=tx.split('\n').map(l=>l.replace(/\D/g,''));
+  if(an!==String(o.a)&&an!==String(o.b)&&(tk.includes(an)||ln.includes(an)))xresult(true,an,false,'Je retrouve bien ton résultat sur la feuille. Bravo !',false);
+  else{st('🤔 Je n’ai pas retrouvé le bon résultat (je lis mal l’écriture à la main). Vérifie toi-même :');xself(true)}
+ }catch(e){st('Lecture impossible ('+String(e&&e.message||e).slice(0,90)+'). Corrige-toi avec la correction :');xself(true)}
+ inp.value=''}
+function xresult(ok,lu,pose,cs,self){const o=X.o,r=document.getElementById('xr');document.querySelectorAll('.xa').forEach(e=>e.style.display='none');
+ if(ok){X.pts+=self?10:20+(pose?5:0);snd('ok')}else{X.w++;snd('ko')}X.i++;
+ r.innerHTML=`<div class="rk ${ok?'me':''}" style="display:block;margin:12px 0"><b>${ok?'✅ Bravo, le résultat est juste !':'❌ Pas tout à fait.'}</b><br>${lu?'J’ai lu : '+esc(lu)+'<br>':''}${ok?'':'Le bon résultat est '+o.ans+'.<br>'}${esc(cs)}</div><button class="go" onclick="xnextb()">${X.i>=3?'Voir mon résultat':'Exercice suivant'}</button>`}
+function xnextb(){X.i>=3?gend('posees',X.l,X.w*2,X.pts):xnext()}
+function posed(o){const A=String(o.a),B=String(o.b),S=String(o.ans);let r=[A,o.t+' '+B,'#'];if(o.t==='×'&&B.length>1)r.push(String(o.a*(o.b%10)),String(o.a*Math.floor(o.b/10))+'0','#');r.push(S);const w=Math.max(...r.map(x=>x.length))+1;return r.map(x=>x==='#'?'─'.repeat(w):x.padStart(w)).join('\n')}
+function xself(keep){const o=X.o,r=document.getElementById('xr');document.querySelectorAll('.xa').forEach(e=>e.style.display='none');const h=`<div class="rk" style="display:block;margin:12px 0">Voici la correction. Compare avec ta feuille :<pre style="font:1.3rem/1.3 ui-monospace,Menlo,monospace;margin:8px 0;white-space:pre;overflow-x:auto">${posed(o)}</pre>Le bon résultat est <b>${o.ans}</b>. As-tu trouvé pareil ?</div><button class="go" onclick="xself2(1)">✅ J’avais juste</button><button class="go" style="margin-top:8px;background:var(--card);color:var(--ink);border:2px solid var(--ink)" onclick="xself2(0)">❌ Je m’étais trompé(e)</button>`;if(keep)r.insertAdjacentHTML('beforeend',h);else r.innerHTML=h}
+function xself2(ok){xresult(!!ok,'',false,ok?'Bien joué !':'Ce n’est pas grave : refais l’opération pour trouver ton erreur.',true)}
+let RZ=0;
+function rz(){const b=document.getElementById('rz');if(!RZ){RZ=1;b.textContent='Sûr ? Touche encore pour confirmer';setTimeout(()=>{RZ=0;const x=document.getElementById('rz');if(x)x.textContent='↺ Remettre les compteurs et le score à zéro'},4000);return}RZ=0;P.ok=0;P.ko=0;P.pts=0;save();sync();home()}
+let D=null;
+function dstart(e,k){if(Q.done)return;const b=e.currentTarget;D={b,k,x:e.clientX,y:e.clientY,m:false};try{b.setPointerCapture(e.pointerId)}catch(x){}b.style.transition='none';b.style.zIndex=5}
+function dmove(e){if(!D)return;const dx=e.clientX-D.x,dy=e.clientY-D.y;if(Math.abs(dx)+Math.abs(dy)>8)D.m=true;if(D.m){D.b.style.transform=`translate(${dx}px,${dy}px) scale(1.03)`;const z=document.getElementById('dz'),r=z.getBoundingClientRect();z.classList.toggle('hot',e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom)}}
+function dend(e,c){if(!D)return;const d=D;D=null;const z=document.getElementById('dz');z.classList.remove('hot');const b=d.b;b.style.transition='transform .2s';b.style.transform='';b.style.zIndex='';if(c)return;const r=z.getBoundingClientRect(),inz=e.clientX>r.left-10&&e.clientX<r.right+10&&e.clientY>r.top-10&&e.clientY<r.bottom+10;if(!d.m||inz)pick(d.k)}
+function pick(k){
+ if(Q.done)return;Q.done=true;const q=Q.qs[Q.i],bs=document.querySelectorAll('.ch');
+ bs.forEach((b,j)=>{b.disabled=true;if(q.c[j]===q.a)b.classList.add('ok');else if(j===k)b.classList.add('ko')});
+ const good=q.c[k]===q.a;let gain=0;if(good){Q.sc++;Q.streak++;gain=10+(Q.streak>=3?5:0);Q.pts+=gain}else Q.streak=0;
+ snd(good?'ok':'ko');const dz=document.getElementById('dz');dz.textContent=q.c[k];dz.classList.add(good?'ok':'ko');document.getElementById('cnt').textContent='✅ '+Q.sc+' · ❌ '+(Q.i+1-Q.sc);document.getElementById('sc').textContent='⭐ '+Q.pts+' points';
+ document.getElementById('fb').textContent=good?'Bravo ! 🎉 +'+gain+' points'+(Q.streak>=3?' (série !)':''):'Pas tout à fait. La bonne réponse : '+q.a;
+ document.getElementById('nx').style.display='block';
+}
+function next(){Q.done=false;Q.i++;Q.i<Q.qs.length?ask():end()}
+function end(){
+ const r=Q.sc/Q.qs.length,s=r>=1?3:r>=.8?2:r>=.6?1:0,k=Q.id+Q.l;
+ if(s>(P[k]||0))P[k]=s;P.pts=(P.pts||0)+Q.pts;P.ok=(P.ok||0)+Q.sc;P.ko=(P.ko||0)+Q.qs.length-Q.sc;save();sync();if(s>=1){setTimeout(()=>snd('win'),100);fw(s)}
+ const msg=['Courage, recommence !','Bien joué, tu avance !','Très bien !','Parfait, sans faute !'][s].replace('avance','avances');
+ const nxt=s>=1&&Q.l<LS(Q.id).length?`<button class="go" onclick="start('${Q.id}',${Q.l+1})">Niveau suivant</button>`:'';
+ $(`<div class="big">${star(s)}</div><h1 style="text-align:center">${Q.sc} sur ${Q.qs.length}</h1><p class="score" style="text-align:center">✅ ${Q.sc} bonnes · ❌ ${Q.qs.length-Q.sc} fausses</p><p class="mut" style="text-align:center">${msg}</p><p class="score" style="text-align:center">+${Q.pts} points · total ${fmt(P.pts)}</p><div style="margin-top:20px">${nxt}<button class="go" style="background:var(--card);color:var(--ink);border:2px solid var(--ink)" onclick="start('${Q.id}',${Q.l})">Rejouer ce niveau</button><button class="back" style="width:100%;margin-top:8px" onclick="home()">Retour au programme</button></div>`);
+}
+(()=>{const e=['⭐','✏️','📚','🔢','🎈','🌈','➕','🔤','☁️','📐'];document.getElementById('deco').innerHTML=e.map((x,i)=>`<i style="left:${i*10+R(0,6)}%;font-size:${R(18,34)}px;animation-duration:${R(16,30)}s;animation-delay:-${R(0,25)}s">${x}</i>`).join('')})();
+PF?home():profile();
+</script>
+</body>
+</html>
